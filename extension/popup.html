@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Local RAG Job Autofiller</title>
+    <style>
+      body {
+        width: 300px;
+        margin: 0;
+        padding: 14px;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #111827;
+        background: #ffffff;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+      .status {
+        font-size: 12px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: #f3f4f6;
+        margin-bottom: 10px;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      button {
+        padding: 8px 10px;
+        border: 0;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #autofillBtn {
+        background: #16a34a;
+        color: #ffffff;
+      }
+      #learnBtn {
+        background: #eab308;
+        color: #111827;
+      }
+      .toggle {
+        margin-top: 10px;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #message {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #374151;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Local RAG Autofiller</h1>
+    <div id="backendStatus" class="status">Checking localhost:8000...</div>
+    <div class="actions">
+      <button id="autofillBtn" type="button">Autofill Page</button>
+      <button id="learnBtn" type="button">Save Edits to Memory</button>
+    </div>
+    <label class="toggle">
+      <input id="watchSteps" type="checkbox" checked />
+      Auto-detect multi-step wizard fields
+    </label>
+    <div id="message"></div>
+    <script type="module" src="./src/popup/popup.ts"></script>
+  </body>
+</html>

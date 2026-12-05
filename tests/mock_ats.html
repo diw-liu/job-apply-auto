@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mock ATS Application Portal</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 720px;
+        margin: 32px auto;
+        padding: 0 16px;
+        line-height: 1.5;
+      }
+      .field {
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .option-label {
+        font-weight: 400;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-right: 14px;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="url"],
+      select,
+      textarea {
+        width: 100%;
+        max-width: 520px;
+        padding: 8px;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+      fieldset {
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        padding: 12px;
+        margin-bottom: 16px;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Software Engineer Application (Mock ATS)</h1>
+    <form id="application_form">
+      <h2>Personal Information</h2>
+      <div class="field">
+        <label for="first_name">First Name *</label>
+        <input id="first_name" name="first_name" type="text" required />
+      </div>
+      <div class="field">
+        <label for="last_name">Last Name *</label>
+        <input id="last_name" name="last_name" type="text" required />
+      </div>
+      <div class="field">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" required />
+      </div>
+      <div class="field">
+        <label for="linkedin">LinkedIn Profile</label>
+        <input id="linkedin" name="linkedin" type="url" />
+      </div>
+
+      <h2>Experience (Controlled Input Test)</h2>
+      <div class="field">
+        <label for="react_controlled_company">Current Company</label>
+        <input id="react_controlled_company" name="current_company" type="text" />
+        <div style="font-size: 12px; color: #4b5563">
+          React controlled state mirror: <span id="react-state-mirror"></span>
+        </div>
+      </div>
+
+      <h2>Work Authorization & Preferences</h2>
+      <fieldset>
+        <legend>Are you legally authorized to work in the United States?</legend>
+        <label class="option-label">
+          <input type="radio" name="us_work_auth" value="yes_auth" />
+          Yes, I am authorized
+        </label>
+        <label class="option-label">
+          <input type="radio" name="us_work_auth" value="no_auth" />
+          No, I am not authorized
+        </label>
+      </fieldset>
+
+      <div class="field">
+        <label for="sponsorship">Will you now or in the future require visa sponsorship?</label>
+        <select id="sponsorship" name="sponsorship">
+          <option value="">-- Select --</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="work_mode">Work Mode Preference</label>
+        <select id="work_mode" name="work_mode">
+          <option value="">-- Select --</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid (3 days onsite)</option>
+          <option value="onsite">Onsite</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>Preferred Work Locations</legend>
+        <label class="option-label">
+          <input type="checkbox" name="preferred_locations" value="sf" />
+          San Francisco
+        </label>
+        <label class="option-label">
+          <input type="checkbox" name="preferred_locations" value="nyc" />
+          New York
+        </label>
+        <label class="option-label">
+          <input type="checkbox" name="preferred_locations" value="remote" />
+          Remote
+        </label>
+      </fieldset>
+
+      <h2>Additional Questions</h2>
+      <div class="field">
+        <label for="oss_project">What open-source project are you most proud of?</label>
+        <textarea id="oss_project" name="oss_project" rows="3"></textarea>
+      </div>
+
+      <div id="step2_container" class="hidden">
+        <h2>Step 2: Extra Wizard Question</h2>
+        <div class="field">
+          <label for="grad_year">Graduation Year</label>
+          <input id="grad_year" name="grad_year" type="text" />
+        </div>
+      </div>
+
+      <button id="next_step_btn" type="button">Next</button>
+      <button id="submit_btn" type="submit">Submit Application</button>
+      <div id="submit_status" style="margin-top: 12px; font-weight: 600"></div>
+    </form>
+
+    <script>
+      // Simulate React's overridden input value tracker + controlled onInput handler
+      const controlledInput = document.getElementById("react_controlled_company");
+      const mirror = document.getElementById("react-state-mirror");
+      let controlledState = "";
+      controlledInput.addEventListener("input", (e) => {
+        controlledState = e.target.value;
+        mirror.textContent = controlledState;
+      });
+
+      document.getElementById("next_step_btn").addEventListener("click", () => {
+        document.getElementById("step2_container").classList.remove("hidden");
+      });
+
+      document.getElementById("application_form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("submit_status").textContent = "Submitted (Mock)";
+      });
+    </script>
+  </body>
+</html>

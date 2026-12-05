@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.tools/
+
+# Node / Extension build
+node_modules/
+extension/node_modules/
+extension/dist/
+test-results/
+tests/e2e/test-results/
+tests/e2e/playwright-report/
+
+# Personal data & local vector DB
+data/facts.yaml
+data/resume.yaml
+data/qa_memory.db
+data/qa_memory.db-*
+.env

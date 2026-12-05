@@ -1,0 +1,45 @@
+# Deterministic profile and compliance facts.
+# Copy to data/facts.yaml and fill with your real details.
+# Never fabricated or guessed by RAG/LLM when missing.
+
+identity:
+  first_name: "Alex"
+  last_name: "Rivera"
+  full_name: "Alex Rivera"
+  preferred_name: "Alex"
+  email: "alex.rivera@example.com"
+  phone: "+1-555-014-8821"
+  location: "San Francisco, CA"
+  city: "San Francisco"
+  state: "CA"
+  country: "United States"
+  postal_code: "94107"
+
+links:
+  linkedin: "https://www.linkedin.com/in/alex-rivera-example"
+  github: "https://github.com/alex-rivera-example"
+  portfolio: "https://alexrivera.example.dev"
+  website: "https://alexrivera.example.dev"
+
+work_authorization:
+  authorized_us: true
+  require_sponsorship: false
+  citizenship_or_visa_status: "US Citizen"
+  willing_to_relocate: true
+  work_mode_preference: "Hybrid"
+  notice_period: "2 weeks"
+  earliest_start_date: "2027-01-15"
+
+compensation:
+  desired_salary_usd: "165000"
+  salary_expectation: "$160,000 - $175,000"
+
+eeo:
+  gender: "Decline to self-identify"
+  race_ethnicity: "Decline to self-identify"
+  veteran_status: "I am not a protected veteran"
+  disability_status: "I do not wish to answer"
+
+preferences:
+  referred_by: ""
+  how_did_you_hear: "Company Careers Page"

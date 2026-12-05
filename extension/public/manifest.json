@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Local RAG Job Application Autofiller",
+  "version": "0.1.0",
+  "description": "Human-in-the-loop job application autofiller backed by local facts and sqlite-vec RAG memory.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Local RAG Autofiller"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

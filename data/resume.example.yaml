@@ -1,0 +1,39 @@
+# Structured resume facts used for deterministic dates/titles and strictly-grounded free-text drafts.
+# Copy to data/resume.yaml and populate with verified experience only.
+
+summary: >
+  Software engineer with 5 years of experience building Python backend services,
+  data pipelines, and TypeScript web applications.
+
+education:
+  - institution: "University of California, Berkeley"
+    degree: "B.S."
+    field_of_study: "Computer Science"
+    start_date: "2017-08"
+    graduation_date: "2021-05"
+    graduation_year: "2021"
+    gpa: "3.8"
+
+experience:
+  - company: "Northstar Systems"
+    title: "Senior Software Engineer"
+    location: "San Francisco, CA"
+    start_date: "2023-04"
+    end_date: "Present"
+    current: true
+    highlights:
+      - "Designed and operated FastAPI microservices handling 12k requests/min with 99.95% availability."
+      - "Built hybrid semantic search pipelines using SQLite vector indexing and local sentence embeddings."
+  - company: "Bluejay Labs"
+    title: "Software Engineer"
+    location: "San Francisco, CA"
+    start_date: "2021-06"
+    end_date: "2023-03"
+    current: false
+    highlights:
+      - "Developed TypeScript Chrome extension tooling and automated Playwright regression suites."
+
+skills:
+  languages: ["Python", "TypeScript", "SQL"]
+  frameworks: ["FastAPI", "Pydantic", "React", "Vite", "Playwright"]
+  databases: ["SQLite", "PostgreSQL", "sqlite-vec"]
